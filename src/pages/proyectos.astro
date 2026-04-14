@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+import { proyectos } from "../data/proyectos.js";
+import ProjectCard from "../components/ProjectCard.astro";
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Proyectos | Luis Lluy Portfolio</title>
+	</head>
+	<body>
+		<h1 class="text-3xl font-bold underline text-blue-600">Proyectos</h1>
+
+		<ul class="mt-4">
+			{
+				proyectos.map((proyecto) => (
+					<ProjectCard
+						titulo={proyecto.titulo}
+						descripcion={proyecto.descripcion}
+						tecnologias={proyecto.tecnologias}
+						url={proyecto.url}
+						slug={proyecto.slug}
+					/>
+				))
+			}
+		</ul>
+
+		<p class="mt-6">
+			<a href="/" class="text-blue-500 hover:underline"
+				>← Volver al inicio</a
+			>
+		</p>
+	</body>
+</html>

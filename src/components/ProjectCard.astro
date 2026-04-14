@@ -1,0 +1,27 @@
+---
+interface Props {
+  titulo: string;
+  descripcion: string;
+  tecnologias: string[];
+  url: string;
+  slug: string;
+}
+
+const { titulo, descripcion, tecnologias, url, slug } = Astro.props;
+---
+
+<li class="mt-6">
+  <h2 class="text-xl font-bold text-gray-800">{titulo}</h2>
+  <p class="mt-1 text-lg text-gray-700">{descripcion}</p>
+  <p class="mt-1 text-sm text-gray-500">
+    Tecnologías: {tecnologias.join(", ")}
+  </p>
+  <div class="mt-1 flex gap-4">
+    <a href={`/proyectos/${slug}/`} class="text-blue-500 hover:underline">
+      Ver detalle →
+    </a>
+    <a href={url} class="text-blue-500 hover:underline" target="_blank" rel="noopener noreferrer">
+      GitHub ↗
+    </a>
+  </div>
+</li>

@@ -1,0 +1,50 @@
+---
+import "../../styles/global.css";
+import { proyectos } from "../../data/proyectos.js";
+
+export function getStaticPaths() {
+  return proyectos.map((proyecto) => ({
+    params: { slug: proyecto.slug },
+    props: { proyecto },
+  }));
+}
+
+const { proyecto } = Astro.props;
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{proyecto.titulo} | Luis Lluy Portfolio</title>
+	</head>
+	<body>
+		<h1 class="text-3xl font-bold underline text-blue-600">{proyecto.titulo}</h1>
+
+		<p class="mt-4 text-lg text-gray-700">{proyecto.descripcion}</p>
+
+		<p class="mt-4 text-gray-700">{proyecto.detalles}</p>
+
+		<p class="mt-4 text-sm text-gray-500">
+			Tecnologías: {proyecto.tecnologias.join(", ")}
+		</p>
+
+		<p class="mt-4">
+			<a
+				href={proyecto.url}
+				class="text-blue-500 hover:underline"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				Ver repositorio en GitHub ↗
+			</a>
+		</p>
+
+		<p class="mt-6">
+			<a href="/proyectos/" class="text-blue-500 hover:underline">← Volver a proyectos</a>
+		</p>
+	</body>
+</html>
